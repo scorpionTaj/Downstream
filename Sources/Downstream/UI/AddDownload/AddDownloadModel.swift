@@ -23,6 +23,7 @@ final class AddDownloadModel {
     var kind: DownloadOptions.Kind = .video
     /// nil means best available.
     var maxHeight: Int?
+    var preferHDR = false
     var container: DownloadOptions.VideoContainer = .mp4
     var audioFormat: DownloadOptions.AudioFormat = .mp3
     var subtitlesEnabled = false
@@ -138,6 +139,7 @@ final class AddDownloadModel {
         var options = options
         options.kind = kind
         options.maxHeight = maxHeight
+        options.preferHDR = preferHDR ? true : nil
         options.container = container
         options.audioFormat = audioFormat
         options.embedThumbnail = embedThumbnailAndMetadata
@@ -221,6 +223,7 @@ final class AddDownloadModel {
         options = preset?.options ?? AppSettings.defaultOptions
         kind = options.kind
         maxHeight = options.maxHeight
+        preferHDR = options.preferHDR == true
         container = options.container
         audioFormat = options.audioFormat
         embedThumbnailAndMetadata = options.embedThumbnail && options.embedMetadata

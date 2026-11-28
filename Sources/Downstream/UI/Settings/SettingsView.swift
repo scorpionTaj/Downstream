@@ -158,6 +158,9 @@ private struct DownloadSettings: View {
                     Picker("Format", selection: $settings.defaultOptions.container) {
                         ForEach(DownloadOptions.VideoContainer.allCases, id: \.self) { Text(verbatim: $0.rawValue.uppercased()).tag($0) }
                     }
+                    Toggle("Prefer HDR when available", isOn: Binding(
+                        get: { settings.defaultOptions.preferHDR == true },
+                        set: { settings.defaultOptions.preferHDR = $0 ? true : nil }))
                 } else {
                     Picker("Format", selection: $settings.defaultOptions.audioFormat) {
                         ForEach(DownloadOptions.AudioFormat.allCases, id: \.self) { Text(verbatim: $0.rawValue.uppercased()).tag($0) }

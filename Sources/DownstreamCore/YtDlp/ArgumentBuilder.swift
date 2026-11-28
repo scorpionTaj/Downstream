@@ -157,6 +157,7 @@ public enum ArgumentBuilder {
         // and falls back to the next size up when nothing fits, instead of failing.
         var sort: [String] = []
         if let height = options.maxHeight { sort.append("res:\(height)") }
+        if options.preferHDR == true { sort.append("hdr:12") } // Prefer HDR while keeping yt-dlp's default Dolby Vision ranking.
         switch options.container {
         case .mp4: sort.append("ext:mp4:m4a")  // H.264/AAC first: plays in QuickTime without re-encoding
         case .webm: sort.append("ext:webm:webm")

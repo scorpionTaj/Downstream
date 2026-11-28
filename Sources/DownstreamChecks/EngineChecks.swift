@@ -33,11 +33,16 @@ func mediaInfoChecks() async {
     }
 
     await suite("MediaInfo: tolerant decoding") {
-        let odd = #"{"title": "x", "duration": 12.5, "formats": [{"format_id": "1", "height": 720.0, "vcodec": "avc1", "acodec": "none", "filesize_approx": 1234.0}], "is_live": true}"#
+        let odd = #"{"title": "x", "duration": 12.5, "formats": [{"format_id": "1", "height": 720.0, "vcodec": "avc1", "acodec": "none", "dynamic_range": "HDR10", "filesize_approx": 1234.0}], "is_live": true}"#
         let info = try JSONDecoder().decode(MediaInfo.self, from: Data(odd.utf8))
         expectEqual(info.formats.first?.height, 720)
         expectEqual(info.formats.first?.fileSize, 1234)
+        expectEqual(info.formats.first?.dynamicRange, "HDR10")
+        expect(info.hasHDRVideo, "reports HDR video formats")
         expect(info.formats.first?.hasVideo == true && info.formats.first?.hasAudio == false, "video-only format")
+        let sdr = #"{"formats": [{"format_id": "sdr", "height": 720, "vcodec": "avc1", "dynamic_range": "SDR"}]}"#
+        let sdrInfo = try JSONDecoder().decode(MediaInfo.self, from: Data(sdr.utf8))
+        expect(!sdrInfo.hasHDRVideo, "SDR isn't reported as HDR")
         expect(info.isLive, "is_live is honoured")
         let empty = try JSONDecoder().decode(MediaInfo.self, from: Data("{}".utf8))
         expectEqual(empty.formats, [])
@@ -146,16 +151,19 @@ func argumentBuilderChecks() async {
         var options = DownloadOptions()
         options.maxHeight = 1080
         expectEqual(value(after: "--format-sort", in: try ArgumentBuilder.downloadArguments(options, context: context)), "res:1080,ext:mp4:m4a")
+        options.preferHDR = true
+        expectEqual(value(after: "--format-sort", in: try ArgumentBuilder.downloadArguments(options, context: context)), "res:1080,hdr:12,ext:mp4:m4a")
         options.container = .webm
         let webm = try ArgumentBuilder.downloadArguments(options, context: context)
-        expectEqual(value(after: "--format-sort", in: webm), "res:1080,ext:webm:webm")
+        expectEqual(value(after: "--format-sort", in: webm), "res:1080,hdr:12,ext:webm:webm")
         expect(!webm.contains("--remux-video"), "no remux into WebM")
         expect(!webm.contains("--embed-thumbnail"), "WebM can't hold a thumbnail")
         options.container = .mkv
         let mkv = try ArgumentBuilder.downloadArguments(options, context: context)
-        expectEqual(value(after: "--format-sort", in: mkv), "res:1080")
+        expectEqual(value(after: "--format-sort", in: mkv), "res:1080,hdr:12")
         expectEqual(value(after: "--remux-video", in: mkv), "mkv")
         options.maxHeight = nil
+        options.preferHDR = nil
         expect(!(try ArgumentBuilder.downloadArguments(options, context: context)).contains("--format-sort"), "mkv at best quality needs no sort")
     }
 
@@ -266,8 +274,13 @@ func argumentBuilderChecks() async {
         options.cookies = .file(path: "~/c.txt")
         options.sponsorBlock = SponsorBlockOptions(action: .mark, categories: [.hook, .musicOfftopic])
         options.subtitles = SubtitleOptions(languages: ["en.*"])
+        options.preferHDR = true
         let decoded = try JSONDecoder().decode(DownloadOptions.self, from: JSONEncoder().encode(options))
         expectEqual(decoded, options)
+        var legacy = try JSONSerialization.jsonObject(with: JSONEncoder().encode(options)) as! [String: Any]
+        legacy.removeValue(forKey: "preferHDR")
+        let oldOptions = try JSONDecoder().decode(DownloadOptions.self, from: JSONSerialization.data(withJSONObject: legacy))
+        expectEqual(oldOptions.preferHDR, nil)
     }
 }
 

@@ -172,6 +172,17 @@ struct AddDownloadSheet: View {
                     .labelsHidden()
                     .fixedSize()
                 }
+                GridRow {
+                    Color.clear.gridCellUnsizedAxes([.horizontal, .vertical])
+                    VStack(alignment: .leading, spacing: 3) {
+                        Toggle("Prefer HDR when available", isOn: $model.preferHDR)
+                        if model.preferHDR, let info = model.info, !info.isPlaylist, !info.hasHDRVideo {
+                            Text("yt-dlp didn't report HDR formats for this video.")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                }
                 if !model.subtitleChoices.isEmpty {
                     GridRow {
                         Text("Subtitles")

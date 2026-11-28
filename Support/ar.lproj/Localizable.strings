@@ -243,6 +243,7 @@
 "Pick video or audio, quality and format, then Download" = "اختر فيديو أو صوتًا والجودة والصيغة، ثم تنزيل";
 "Playlist · %lld videos" = "قائمة تشغيل · %lld فيديو";
 "Playlists, subtitles, thumbnails and chapters" = "قوائم التشغيل والترجمات والصور المصغّرة والفصول";
+"Prefer HDR when available" = "تفضيل HDR عند توفره";
 "Preset" = "الإعداد المسبق";
 "Presets in the Add Download window can override these." = "يمكن للإعدادات المسبقة في نافذة الإضافة تجاوز هذه الإعدادات.";
 "Previews and recaps" = "المعاينات والملخصات";
@@ -382,6 +383,7 @@
 "yt-dlp %@ is the latest version." = "yt-dlp %@ هو أحدث إصدار.";
 "yt-dlp couldn't read this site. Update yt-dlp (Downstream › Update yt-dlp Now), then try again." = "تعذّر على yt-dlp قراءة هذا الموقع. حدّث yt-dlp (Downstream › تحديث yt-dlp الآن) ثم حاول مرة أخرى.";
 "yt-dlp didn't print anything." = "لم يطبع yt-dlp أي شيء.";
+"yt-dlp didn't report HDR formats for this video." = "لم يُبلغ yt-dlp عن صيغ HDR لهذا الفيديو.";
 "yt-dlp failed without saying why." = "فشل yt-dlp دون ذكر السبب.";
 "yt-dlp finished without saving a file." = "انتهى yt-dlp دون حفظ أي ملف.";
 "yt-dlp output template, e.g. %(uploader)s/%(title)s.%(ext)s puts each channel in its own folder." = "قالب إخراج yt-dlp؛ مثلًا %(uploader)s/%(title)s.%(ext)s يضع كل قناة في مجلد خاص بها.";

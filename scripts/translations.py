@@ -67,6 +67,8 @@ T = {
 "Quality": ("Qualité", "الجودة"),
 "Best available": ("Meilleure disponible", "أفضل جودة متاحة"),
 "Format": ("Format", "الصيغة"),
+"Prefer HDR when available": ("Privilégier le HDR quand il est disponible", "تفضيل HDR عند توفره"),
+"yt-dlp didn't report HDR formats for this video.": ("yt-dlp n’a signalé aucun format HDR pour cette vidéo.", "لم يُبلغ yt-dlp عن صيغ HDR لهذا الفيديو."),
 "Subtitles": ("Sous-titres", "الترجمة"),
 "Subtitles unavailable": ("Sous-titres indisponibles", "الترجمة غير متاحة"),
 "Trying again (%lld of %lld)…": ("Nouvel essai (%lld sur %lld)…", "إعادة المحاولة (%lld من %lld)…"),

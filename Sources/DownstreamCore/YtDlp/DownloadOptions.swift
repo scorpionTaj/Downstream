@@ -15,6 +15,9 @@ public struct DownloadOptions: Codable, Sendable, Equatable {
     /// The tallest video wanted, e.g. 1080. nil means the best available.
     /// yt-dlp picks the largest height at or below it, or the smallest above it if nothing fits.
     public var maxHeight: Int?
+    /// When true, prefer HDR over SDR at the selected resolution when yt-dlp reports HDR formats.
+    /// Optional so presets and settings saved by older versions still decode unchanged.
+    public var preferHDR: Bool?
 
     // Audio
     public var audioFormat: AudioFormat = .mp3

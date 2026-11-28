@@ -2,6 +2,11 @@
 
 All notable changes to Downstream. The newest version is first. Downstream shows this list in Settings › About and after an update.
 
+## [1.3.4] - 2026-11-28
+
+### Added
+- Videos can prefer HDR when available, and the Add Download window reports when yt-dlp found no HDR formats.
+
 ## [1.3.3] - 2026-11-16
 
 ### Fixed

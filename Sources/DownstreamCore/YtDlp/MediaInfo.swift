@@ -25,6 +25,9 @@ public struct MediaInfo: Decodable, Sendable, Equatable {
         Array(Set(formats.filter(\.hasVideo).compactMap(\.height))).sorted(by: >)
     }
 
+    /// Whether yt-dlp reported at least one HDR video format for this item.
+    public var hasHDRVideo: Bool { formats.contains { $0.hasVideo && $0.isHDR } }
+
     enum CodingKeys: String, CodingKey {
         case type = "_type"
         case id, title, uploader, channel, duration, thumbnail, formats, subtitles, entries
@@ -83,6 +86,7 @@ public struct MediaFormat: Decodable, Sendable, Equatable, Identifiable {
     public var width: Int?
     public var height: Int?
     public var fps: Double?
+    public var dynamicRange: String?
     /// Exact size when known, otherwise yt-dlp's estimate.
     public var fileSize: Int64?
     public var note: String?
@@ -91,12 +95,18 @@ public struct MediaFormat: Decodable, Sendable, Equatable, Identifiable {
     public var id: String { formatID }
     public var hasVideo: Bool { Self.isCodec(videoCodec) && height != nil }
     public var hasAudio: Bool { Self.isCodec(audioCodec) }
+    public var isHDR: Bool {
+        guard let dynamicRange = dynamicRange?.trimmingCharacters(in: .whitespacesAndNewlines),
+              !dynamicRange.isEmpty else { return false }
+        return dynamicRange.caseInsensitiveCompare("SDR") != .orderedSame
+    }
 
     private static func isCodec(_ codec: String?) -> Bool { codec != nil && codec != "none" }
 
     enum CodingKeys: String, CodingKey {
         case formatID = "format_id"
         case ext, width, height, fps, filesize
+        case dynamicRange = "dynamic_range"
         case videoCodec = "vcodec"
         case audioCodec = "acodec"
         case filesizeApprox = "filesize_approx"
@@ -113,6 +123,7 @@ public struct MediaFormat: Decodable, Sendable, Equatable, Identifiable {
         width = Self.int(c, .width)
         height = Self.int(c, .height)
         fps = try? c.decodeIfPresent(Double.self, forKey: .fps)
+        dynamicRange = try c.decodeIfPresent(String.self, forKey: .dynamicRange)
         fileSize = Self.int64(c, .filesize) ?? Self.int64(c, .filesizeApprox)
         note = try c.decodeIfPresent(String.self, forKey: .note)
         `protocol` = try c.decodeIfPresent(String.self, forKey: .protocol)
